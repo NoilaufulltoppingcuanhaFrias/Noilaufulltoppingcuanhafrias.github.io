@@ -146,9 +146,18 @@ body.dark {
   --glass-bg: rgba(15, 23, 42, 0.9);
 }
 
-/* ÉP TIÊU ĐỀ NGÀY TRANG DÙNG FONT BALOO 2 */
-h1, h2, h3, .font-game {
-  font-family: 'Baloo 2', sans-serif !important;
+/* ================= TRẢ LẠI FONT CŨ & MÀU RÕ NÉT ================= */
+h1, h2, h3, .font-game, .btn-game, .btn-game-white, .marquee-container {
+  font-family: 'Quicksand', sans-serif !important;
+}
+
+h1, h2, h3 {
+  text-shadow: none !important;
+}
+
+.glass-reflective,
+.bot-card-base {
+  border-color: var(--border-color) !important;
 }
 
 body {
@@ -357,6 +366,74 @@ body.tab-hidden *::before,
 body.tab-hidden *::after {
   animation-play-state: paused !important;
 }
+
+/* ================= CHẾ ĐỘ REMAKE & NÚT VOTE TRỰC TIẾP ================= */
+.bot-card-remake {
+  width: 300px;
+  flex-shrink: 0;
+  border: 2px solid rgba(14, 165, 233, 0.55);
+  background: var(--bg-panel);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.bot-card-remake:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.18);
+  border-color: rgba(2, 132, 199, 0.9);
+}
+
+.remake-vote-btn {
+  background: var(--blue-light);
+  color: var(--blue-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.remake-vote-btn:hover {
+  background: var(--blue-main);
+  color: #ffffff;
+  border-color: var(--blue-main);
+}
+.remake-vote-btn.voted {
+  background: var(--blue-main);
+  color: #ffffff;
+  border-color: var(--blue-main);
+}
+/* ================= NÚT TIM & THANH PHẦN TRĂM VOTE ================= */
+.remake-vote-btn.voted {
+  background: #f43f5e !important;
+  color: #ffffff !important;
+  border-color: #f43f5e !important;
+}
+
+.vote-bar-wrap {
+  width: 100%;
+  height: 6px;
+  background: var(--blue-light);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.vote-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8, #f43f5e);
+  border-radius: 999px;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
 </style>
 </head>
 <body>
@@ -462,19 +539,33 @@ body.tab-hidden *::after {
     </div>
 
   </section>
-
-  <!-- BẢNG ĐỀ XUẤT BÌNH CHỌN (TRƯỢT TRÁI SANG PHẢI ➡️) -->
-  <section id="voteSection" class="max-w-6xl mx-auto px-4 mt-8 mb-4 relative z-10 hidden">
-    <div class="glass-reflective rounded-3xl p-6 relative overflow-hidden">
-      <div class="mb-5 relative z-10">
-        <h2 class="text-2xl font-bold text-[var(--blue-dark)] uppercase tracking-[0.1em] mb-1"> Đợt Bình Chọn Lần Thứ 8 </h2>
-        <p class="text-xs text-[var(--text-muted)] tracking-wide uppercase">Đọc plot và vote cho topping muốn ra mắt!</p>
-      </div>
-      <div id="voteContainer" class="overflow-hidden relative z-10 p-2 mask-edges py-4">
-        <div id="voteGrid" class="flex gap-4 w-max"></div>
+<!-- BẢNG BOT ĐANG VOTE REMAKE (HÀNG TRÊN, VẪN XEM LINK & ĐÁNH GIÁ ĐƯỢC) -->
+<section id="remakeSection" class="max-w-6xl mx-auto px-4 mt-8 mb-4 relative z-10 hidden">
+  <div class="glass-reflective rounded-3xl p-6 relative overflow-hidden">
+    <div class="mb-5 relative z-10 flex flex-wrap justify-between items-center gap-2">
+      <div>
+        <h2 class="text-2xl font-bold text-[var(--blue-dark)] uppercase tracking-[0.1em] mb-1">Bình Chọn Remake Lần 1</h2>
+        <p class="text-xs text-[var(--text-muted)] tracking-wide uppercase">Vẫn vào chơi bản cũ & đánh giá bình thường - Vote cho topping bạn muốn làm mới!</p>
       </div>
     </div>
-  </section>
+    <div class="overflow-hidden relative z-10 p-2 mask-edges py-4">
+      <div id="remakeGrid" class="flex gap-4 w-max animate-marquee-right"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BẢNG ĐỀ XUẤT BÌNH CHỌN (TRƯỢT TRÁI SANG PHẢI ➡️) -->
+<section id="voteSection" class="max-w-6xl mx-auto px-4 mt-8 mb-4 relative z-10 hidden">
+  <div class="glass-reflective rounded-3xl p-6 relative overflow-hidden">
+    <div class="mb-5 relative z-10">
+      <h2 class="text-2xl font-bold text-[var(--blue-dark)] uppercase tracking-[0.1em] mb-1"> Đợt Bình Chọn Lần Thứ 8 </h2>
+      <p class="text-xs text-[var(--text-muted)] tracking-wide uppercase">Đọc plot và vote cho topping muốn ra mắt!</p>
+    </div>
+    <div id="voteContainer" class="overflow-hidden relative z-10 p-2 mask-edges py-4">
+      <div id="voteGrid" class="flex gap-4 w-max animate-marquee-right"></div>
+    </div>
+  </div>
+</section>
 
   <!-- KHU VỰC NUÔI PET -->
   <section class="max-w-6xl mx-auto px-4 mb-8 mt-6 relative z-20">
@@ -11868,7 +11959,6 @@ function enterServer() {
   renderTags();
   renderCharacters();
   renderHangingPhotos();
-  renderVoteSection();
   
   if (currentPlaylist.length > 0) {
     currentTrack = 0; loadTrack(0);
@@ -12020,6 +12110,11 @@ function renderCharacters() {
   grid.innerHTML = '';
   
   bots.filter(b => removeAccents(b.name).includes(kw) && (currentFilters.length===0 || currentFilters.every(t => t==='Yêu thích'?userLikedBots.includes(b.name):b.tags.map(x=>removeAccents(x)).includes(removeAccents(t)))))
+  .sort((a, b) => {
+    const aUn = a.status === 'unreleased' ? 1 : 0;
+    const bUn = b.status === 'unreleased' ? 1 : 0;
+    return aUn - bUn;
+  })
   .forEach(bot => {
     const idx = bots.findIndex(x=>x.name===bot.name);
     const isL = userLikedBots.includes(bot.name);
@@ -12040,7 +12135,7 @@ function renderCharacters() {
     else { 
       statusClass = 'bot-card-released';
       badge = `<span class="bg-blue-100 text-blue-700 border border-blue-300 px-2 py-0.5 rounded-full text-[8px] uppercase font-bold">✨ Đã ra mắt</span>`; 
-      btn = `<button onclick="openReviewForm(event)" class="text-[9px] uppercase bg-[#3b82f6] text-white px-3 py-1.5 rounded-full whitespace-nowrap shadow-sm">Đánh Giá</button>`; 
+      btn = `<button onclick="openReviewForm(event, ${idx})" class="text-[9px] uppercase bg-[#3b82f6] text-white px-3 py-1.5 rounded-full whitespace-nowrap shadow-sm">Đánh Giá</button>`; 
     }
 
     grid.innerHTML += `
@@ -12083,64 +12178,162 @@ function submitBotPassword() {
   else document.getElementById('botPasswordError').classList.remove('hidden');
 }
 
+const getBotKey = (name) =>
+  btoa(unescape(encodeURIComponent(name))).replace(/[^a-zA-Z0-9]/g, "");
+
+function renderSingleReviewHTML(r) {
+  if (typeof r === "string") {
+    return `
+      <div class="bg-[var(--bg-panel)] p-2.5 rounded-xl border border-[var(--border-color)] shadow-sm">
+        <div class="flex justify-between items-center mb-1">
+          <span class="text-[10px] font-bold text-[var(--blue-deep)]">👤 Thực Khách</span>
+          <span class="text-[10px] text-[var(--blue-main)]">★★★★★</span>
+        </div>
+        <p class="text-[11px] text-[var(--text-main)] italic leading-relaxed">"${r}"</p>
+      </div>`;
+  }
+  const author = (r.name || r.author || r.user || "Thực Khách").replace(/</g, "&lt;");
+  const content = (r.content || r.text || r.comment || r.review || "").replace(/</g, "&lt;");
+  const rate = Math.min(5, Math.max(1, parseInt(r.rate || r.rating || r.star || 5, 10)));
+  const stars = "★".repeat(rate) + "☆".repeat(5 - rate);
+  return `
+    <div class="bg-[var(--bg-panel)] p-2.5 rounded-xl border border-[var(--border-color)] shadow-sm">
+      <div class="flex justify-between items-center mb-1">
+        <span class="text-[10px] font-bold text-[var(--blue-deep)]">👤 ${author}</span>
+        <span class="text-[10px] text-[var(--blue-main)] tracking-widest">${stars}</span>
+      </div>
+      <p class="text-[11px] text-[var(--text-main)] italic leading-relaxed">"${content}"</p>
+    </div>`;
+}
+
+async function loadBotReviews(botIndex) {
+  const b = bots[botIndex];
+  const container = document.getElementById("modalBotReviews");
+  if (!b || !container) return;
+
+  const staticReviews = Array.isArray(b.reviews) ? b.reviews : [];
+  let firebaseReviews = [];
+
+  if (typeof VOTE_DB_URL !== "undefined" && VOTE_DB_URL) {
+    try {
+      const res = await fetch(`${VOTE_DB_URL}/reviews/${getBotKey(b.name)}.json`);
+      const data = await res.json();
+      if (data && typeof data === "object") {
+        firebaseReviews = Object.values(data).reverse(); // Đánh giá mới nhất lên đầu
+      }
+    } catch (e) {
+      console.error("Lỗi tải đánh giá:", e);
+    }
+  }
+
+  const allReviews = [...firebaseReviews, ...staticReviews];
+  if (allReviews.length === 0) {
+    container.innerHTML = `<p class="text-[10px] text-[var(--text-muted)] italic text-center py-2">Món ăn này chưa có đánh giá nào. Hãy là người đầu tiên nhé!</p>`;
+  } else {
+    container.innerHTML = allReviews.map(renderSingleReviewHTML).join("");
+  }
+}
+
+async function submitBotReview(botIndex) {
+  const b = bots[botIndex];
+  const nameInput = document.getElementById("revAuthorInput");
+  const rateInput = document.getElementById("revRateInput");
+  const textInput = document.getElementById("revContentInput");
+  const submitBtn = document.getElementById("revSubmitBtn");
+
+  const content = (textInput.value || "").trim();
+  if (!content) {
+    alert("Bạn nhập nội dung đánh giá trước khi gửi nhé!");
+    return;
+  }
+
+  const reviewObj = {
+    name: (nameInput.value || "").trim() || "Thực Khách Ẩn Danh",
+    rate: parseInt(rateInput.value || "5", 10),
+    content: content,
+    createdAt: Date.now()
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.innerText = "Đang gửi...";
+
+  try {
+    if (typeof VOTE_DB_URL !== "undefined" && VOTE_DB_URL) {
+      await fetch(`${VOTE_DB_URL}/reviews/${getBotKey(b.name)}.json`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(reviewObj)
+      });
+    }
+    textInput.value = "";
+    await loadBotReviews(botIndex);
+  } catch (e) {
+    alert("Gửi đánh giá chưa thành công, thử lại sau nhé!");
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerText = "Gửi đánh giá ✦";
+  }
+}
+
 function openCharacter(i) {
   const b = bots[i];
-  document.getElementById('modalBotAvatar').src = b.avatar; 
-  document.getElementById('modalBotName').innerText = b.name;
+  document.getElementById("modalBotAvatar").src = b.avatar;
+  document.getElementById("modalBotName").innerText = b.name;
 
-  // Hiển thị đầy đủ Tags
-  document.getElementById('modalBotTags').innerHTML = (b.tags || []).map(t=>`<span class="text-[10px] uppercase text-[var(--blue-dark)] border border-[var(--blue-dark)] px-2 py-0.5 rounded-full font-bold">${t}</span>`).join('');
-  document.getElementById('modalBotIntro').innerText = `"${b.intro || ''}"`;
-  
-  // Nút mở Plot
-  document.getElementById('plotBtnContainer').innerHTML = `<button onclick="openPlot(${i})" class="w-full btn-game !bg-[var(--blue-main)] !border-none !text-white text-xs py-2.5 shadow-md rounded-xl">📖 ĐỌC HỒ SƠ CHI TIẾT</button>`;
-  
-  // Nút Links
-  const linksHTML = (b.links && b.links.length > 0) 
-    ? b.links.map(l => `<a href="${l.link}" target="_blank" class="w-full btn-game-white !py-2.5 !text-[11px] text-center shadow-sm !rounded-xl hover:!border-[var(--blue-main)] transition-all">🔗 ${l.note || 'Link Chơi Bot'}</a>`).join('') 
-    : '';
-  document.getElementById('modalBotLinks').innerHTML = linksHTML;
+  document.getElementById("modalBotTags").innerHTML = (b.tags || [])
+    .map(t => `<span class="text-[10px] uppercase text-[var(--blue-dark)] border border-[var(--blue-dark)] px-2 py-0.5 rounded-full font-bold">${t}</span>`)
+    .join("");
+  document.getElementById("modalBotIntro").innerText = `"${b.intro || ""}"`;
 
-  // XỬ LÝ REVIEW THÔNG MINH (KHÔNG BAO GIỜ HIỆN UNDEFINED)
-  let reviewsHTML = `<p class="text-[10px] text-[var(--text-muted)] italic text-center py-2">Món ăn này chưa có đánh giá nào.</p>`;
-  
-  if (b.reviews && Array.isArray(b.reviews) && b.reviews.length > 0) {
-    reviewsHTML = b.reviews.map(r => {
-      // Trường hợp 1: Nhập review dạng chuỗi chữ đơn giản ["Bot hay lắm", "Gợi ý ngon"]
-      if (typeof r === 'string') {
-        return `
-          <div class="bg-[var(--bg-panel)] p-2.5 rounded-xl border border-[var(--border-color)] shadow-sm">
-            <div class="flex justify-between items-center mb-1">
-              <span class="text-[10px] font-bold text-[var(--blue-deep)]">👤 Thực Khách</span>
-              <span class="text-[10px] text-[var(--blue-main)]">★★★★★</span>
-            </div>
-            <p class="text-[11px] text-[var(--text-main)] italic leading-relaxed">"${r}"</p>
-          </div>`;
-      }
-      
-      // Trường hợp 2: Nhập dạng Object - Tự động nhận diện mọi tên biến (name/author/user, content/text/comment, rate/star)
-      const author = r.name || r.author || r.user || "Thực Khách";
-      const content = r.content || r.text || r.comment || r.review || "Đánh giá tuyệt vời!";
-      const rate = parseInt(r.rate || r.rating || r.star || 5);
-      const stars = '★'.repeat(Math.min(5, Math.max(1, rate))) + '☆'.repeat(Math.max(0, 5 - rate));
+  document.getElementById("plotBtnContainer").innerHTML = `<button onclick="openPlot(${i})" class="w-full btn-game !bg-[var(--blue-main)] !border-none !text-white text-xs py-2.5 shadow-md rounded-xl">ĐỌC HỒ SƠ CHI TIẾT</button>`;
 
-      return `
-        <div class="bg-[var(--bg-panel)] p-2.5 rounded-xl border border-[var(--border-color)] shadow-sm">
-          <div class="flex justify-between items-center mb-1.5">
-            <span class="text-[10px] font-bold text-[var(--blue-deep)]">👤 ${author}</span>
-            <span class="text-[10px] text-[var(--blue-main)] tracking-widest">${stars}</span>
-          </div>
-          <p class="text-[11px] text-[var(--text-main)] italic leading-relaxed">"${content}"</p>
-        </div>`;
-    }).join('');
+  const linksHTML = (b.links && b.links.length > 0)
+    ? b.links.map(l => `<a href="${l.link}" target="_blank" class="w-full btn-game-white !py-2.5 !text-[11px] text-center shadow-sm !rounded-xl hover:!border-[var(--blue-main)] transition-all"> ${l.note || "LINK MÓN "}</a>`).join("")
+    : "";
+  document.getElementById("modalBotLinks").innerHTML = linksHTML;
+
+  // Chèn khung viết đánh giá trực tiếp ngay phía trên danh sách đánh giá
+  const reviewsContainer = document.getElementById("modalBotReviews");
+  let formBox = document.getElementById("directReviewFormBox");
+  if (!formBox) {
+    formBox = document.createElement("div");
+    formBox.id = "directReviewFormBox";
+    reviewsContainer.parentNode.insertBefore(formBox, reviewsContainer);
   }
-  
-  document.getElementById('modalBotReviews').innerHTML = reviewsHTML;
-  openModal('characterModal');
+
+  formBox.innerHTML = `
+    <div class="bg-[var(--bg-white)] border border-[var(--border-color)] p-3 rounded-xl mb-3 flex flex-col gap-2">
+      <div class="flex gap-2">
+        <input id="revAuthorInput" type="text" placeholder="Tên của bạn (bỏ trống = Ẩn danh)" class="flex-1 bg-[var(--bg-panel)] border border-[var(--border-color)] rounded-lg px-2.5 py-1.5 text-[11px] text-[var(--text-main)] outline-none focus:border-[var(--blue-main)]">
+        <select id="revRateInput" class="bg-[var(--bg-panel)] border border-[var(--border-color)] rounded-lg px-2 py-1.5 text-[11px] font-bold text-[var(--blue-main)] outline-none">
+          <option value="5">★★★★★ (5)</option>
+          <option value="4">★★★★☆ (4)</option>
+          <option value="3">★★★☆☆ (3)</option>
+          <option value="2">★★☆☆☆ (2)</option>
+          <option value="1">★☆☆☆☆ (1)</option>
+        </select>
+      </div>
+      <textarea id="revContentInput" rows="2" placeholder="Viết cảm nhận của bạn về món này..." class="w-full bg-[var(--bg-panel)] border border-[var(--border-color)] rounded-lg px-2.5 py-1.5 text-[11px] text-[var(--text-main)] outline-none focus:border-[var(--blue-main)] resize-none"></textarea>
+      <button id="revSubmitBtn" type="button" onclick="submitBotReview(${i})" class="self-end btn-game !py-1.5 !px-4 !text-[10px] !rounded-lg">Gửi đánh giá ✦</button>
+    </div>
+  `;
+
+  reviewsContainer.innerHTML = `<p class="text-[10px] text-[var(--text-muted)] italic text-center py-2">Đang tải đánh giá...</p>`;
+  openModal("characterModal");
+  loadBotReviews(i);
 }
 
 function openPlot(i) { document.getElementById('plotModalTitle').innerText = bots[i].name; document.getElementById('plotModalText').innerText = bots[i].plot; openModal('plotModal'); }
-function openReviewForm(e) { e.stopPropagation(); document.getElementById('googleFormIframe').src = "https://docs.google.com/forms/d/e/1FAIpQLSc7I-eC1itJVoOPR4Xme__4sV_DwSLmhlcc9CxBcYNRe2xC5w/viewform?embedded=true"; openModal('googleFormModal'); }
+function openReviewForm(e, botIndex) {
+  e.stopPropagation();
+  if (typeof botIndex === "number") {
+    handleBotClick(botIndex);
+    setTimeout(() => {
+      const box = document.getElementById("revContentInput");
+      if (box) box.focus();
+    }, 150);
+  }
+}
 
 function randomHotpot() {
   const b = document.querySelector('button[onclick="randomHotpot()"]'), ori = b.innerHTML;
@@ -12384,18 +12577,140 @@ setInterval(()=>{
 }, 450);
 </script>
 <script>
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) {
-    document.body.classList.add('tab-hidden');
-  } else {
-    document.body.classList.remove('tab-hidden');
-  }
-});
+const VOTE_DB_URL = "https://frias-vote-default-rtdb.asia-southeast1.firebasedatabase.app";
 
-const audioEl = document.getElementById('bgMusic');
-if (audioEl) {
-  audioEl.volume = 0.6;
+const VOTE_ROUND = {
+  remake: "r1", // Đợt Remake lần 1 -> đợt sau đổi thành "r2", "r3"...
+  vote: "v9"    // Đợt Vote Plot -> đợt sau đổi thành "v10", "v11"...
+};
+
+const getVoteKey = (type, name) =>
+  `${type}_${VOTE_ROUND[type] || "r1"}_` + btoa(unescape(encodeURIComponent(name))).replace(/[^a-zA-Z0-9]/g, "");
+
+async function fetchVoteCount(type, botName) {
+  const key = getVoteKey(type, botName);
+  if (VOTE_DB_URL) {
+    try {
+      const res = await fetch(`${VOTE_DB_URL}/votes/${key}.json`);
+      const val = await res.json();
+      return typeof val === "number" ? val : 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+  return parseInt(localStorage.getItem("vote_count_" + key) || "0", 10);
 }
+
+async function submitVote(event, type, botName) {
+  event.stopPropagation();
+  const key = getVoteKey(type, botName);
+  const votedFlag = "voted_" + key;
+
+  if (localStorage.getItem(votedFlag)) {
+    alert("Bạn đã thả tim vote cho " + botName + " rồi ❤️");
+    return;
+  }
+
+  const btn = event.currentTarget;
+  const currentShown = parseInt(btn.dataset.count || "0", 10);
+  const optimisticNext = currentShown + 1;
+
+  // 1. Đổi màu đỏ & +1 ngay lập tức cho mọi bản sao của thẻ đó
+  localStorage.setItem(votedFlag, "1");
+  localStorage.setItem("vote_count_" + key, optimisticNext);
+  document.querySelectorAll(`.remake-vote-btn[data-key="${key}"]`).forEach(b => {
+    b.classList.add("voted");
+    b.dataset.count = optimisticNext;
+    b.innerHTML = `❤️ Đã vote (${optimisticNext})`;
+  });
+
+  // 2. Gửi ngầm lên Firebase
+  if (VOTE_DB_URL) {
+    try {
+      const serverCurrent = await fetchVoteCount(type, botName);
+      const serverNext = serverCurrent + 1;
+      await fetch(`${VOTE_DB_URL}/votes/${key}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(serverNext)
+      });
+      document.querySelectorAll(`.remake-vote-btn[data-key="${key}"]`).forEach(b => {
+        b.dataset.count = serverNext;
+        b.innerHTML = `❤️ Đã vote (${serverNext})`;
+      });
+    } catch (e) {
+      console.error("Lỗi lưu vote lên Firebase:", e);
+    }
+  }
+}
+
+function buildVoteCard(bot, botIndex, statusType, badgeLabel, btnLabel, key, isVoted, count) {
+  const card = document.createElement("div");
+  card.className = "bot-card-remake";
+  card.onclick = () => {
+    if (statusType === "remake") {
+      // Remake: mở thẳng popup chi tiết (có link chơi bản cũ, plot & đánh giá)
+      if (typeof openCharacter === "function") openCharacter(botIndex);
+    } else {
+      // Vote Plot: mở thẳng nội dung plot để đọc
+      if (typeof openPlot === "function") openPlot(botIndex);
+      else if (typeof openCharacter === "function") openCharacter(botIndex);
+    }
+  };
+
+  const safeName = bot.name.replace(/'/g, "\\'");
+  card.innerHTML = `
+    <img src="${bot.avatar}" alt="${bot.name}" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-[var(--border-color)]">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-1.5 mb-0.5">
+        <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-sky-100 text-sky-700">${badgeLabel}</span>
+        <h3 class="text-sm font-bold text-[var(--blue-dark)] truncate">${bot.name}</h3>
+      </div>
+      <p class="text-[11px] text-[var(--text-muted)] truncate mb-2">${bot.intro || ""}</p>
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" class="remake-vote-btn ${isVoted ? "voted" : ""}" data-key="${key}" data-count="${count}" onclick="submitVote(event, '${statusType}', '${safeName}')">
+          ${isVoted ? "❤️ Đã vote" : "🤍 " + btnLabel} (${count})
+        </button>
+        <span class="text-[10px] text-[var(--blue-main)] font-bold">${statusType === "remake" ? "Xem link →" : "Đọc plot →"}</span>
+      </div>
+    </div>
+  `;
+  return card;
+}
+
+async function renderVoteList(statusType, sectionId, gridId, badgeLabel, btnLabel) {
+  if (typeof ADMIN_BOTS === "undefined") return;
+  const list = ADMIN_BOTS.filter(b => b.status === statusType);
+  const section = document.getElementById(sectionId);
+  const grid = document.getElementById(gridId);
+  if (!section || !grid) return;
+
+  if (list.length === 0) {
+    section.classList.add("hidden");
+    return;
+  }
+
+  section.classList.remove("hidden");
+  grid.innerHTML = "";
+
+  const counts = await Promise.all(list.map(bot => fetchVoteCount(statusType, bot.name)));
+
+  // Nhân đôi danh sách để chạy nối đuôi mượt
+  const renderItems = [...list, ...list];
+  renderItems.forEach((bot, idx) => {
+    const originalIdx = idx % list.length;
+    const botIndex = ADMIN_BOTS.indexOf(bot);
+    const key = getVoteKey(statusType, bot.name);
+    const isVoted = localStorage.getItem("voted_" + key) === "1";
+    const count = counts[originalIdx];
+    grid.appendChild(buildVoteCard(bot, botIndex, statusType, badgeLabel, btnLabel, key, isVoted, count));
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderVoteList("remake", "remakeSection", "remakeGrid", "Remake", "Vote remake");
+  renderVoteList("vote", "voteSection", "voteGrid", "Plot mới", "Vote plot");
+});
 </script>
 </body>
 </html>
