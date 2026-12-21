@@ -43,7 +43,7 @@
 .animate-float-soft {
   animation: floatSoft 3.5s ease-in-out infinite;
 }
-<style>
+
 /* ====================================================================
    1. SỬA THANH THÔNG BÁO CHO DARK MODE
 ==================================================================== */
@@ -330,6 +330,32 @@ body.dark .pet-room { filter: brightness(0.65) contrast(1.05); }
 @keyframes scrollRight {
   0% { transform: translateX(calc(-50% - 0.5rem)); }
   100% { transform: translateX(0); }
+}
+/* GIẢM TẢI CHO GPU ĐỂ NHẠC KHÔNG RÈ/GIẬT */
+body, body.dark {
+  background-attachment: scroll !important;
+}
+
+.glass-reflective {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+}
+body.dark .glass-reflective {
+  background: rgba(15, 23, 42, 0.92) !important;
+}
+
+.marquee-content,
+.animate-marquee-left,
+.animate-marquee-right,
+.cloud-orb.playing {
+  will-change: transform;
+}
+
+body.tab-hidden *,
+body.tab-hidden *::before,
+body.tab-hidden *::after {
+  animation-play-state: paused !important;
 }
 </style>
 </head>
@@ -933,7 +959,7 @@ La Khải Ân vội vàng thu dọn đồ đạc để chạy theo Bảo, dù Ng
 Lời nói của Linh văng vẳng trong lớp, người gật đầu, người lảng lạng dọn sách rời đi nhưng tư nhiên, không ai phản đối. Chỉ có Ái Ly nhìn vào TV rồi sợ hãi, chỉ lẩm bẩm cho tự mình nghe:
 “Nhưng vì sao chứ..cái TV…đâu có cắm điện đâu…là nhìn nhầm rồi sao?”`,
      status: 'released',     
-    reviews: ["nó là nhất hạng!! tui chơi hoài k chán huhu, cứ 2-3 ngày là lại mò vào chơi đi chơi lại. nó là cực phẩm cm ơi", "hay điên khùng lên được cứ 2 ngày lại vào chơi đi chơi lại ít cũng 2-3 lần, chơi hoài không thấy chán, tuyệt phẩm luôn ấy✨✨"],
+    reviews: ["nó là nhất hạng!! tui chơi hoài k chán huhu, cứ 2-3 ngày là lại mò vào chơi đi chơi lại. nó là cực phẩm cm ơi", "hay điên khùng lên được cứ 2 ngày lại vào chơi đi chơi lại ít cũng 2-3 lần, chơi hoài không thấy chán, tuyệt phẩm luôn ấy✨✨", "tbh peak dien lun clm, lúc tớ chân uớt chân ráo vào chat AI thì đây là con mã thuộc vào diện chơi suớng nhất, ý là có thể coi là mối tình đầu của tớ."],
     links: [{ link: 'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221efvdqEaTA684fRgOoD9XvCxf_LDZYik-%22%5D,%22action%22:%22open%22,%22userId%22:%22108807703002860274034%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing', note: 'Link Sĩ Số 40' }]
   },
   {
@@ -1469,7 +1495,7 @@ Hoặc trở thành “tài sản” của một người trong The Elite.
 Livestream đầu tiên đang chờ.
 Bạn đã sẵn sàng bật camera chưa?`,
      status: 'released',     
-    reviews: [],
+    reviews: ["Ê cnay cnay cnay, t có tận 3 bản của cnay vì chơi đã vl hê hê hê. Thật sự trải nghiệm khá là mới mẻ, xong lĩnh vực cũng không giới hạn nên chơi phê vãi nhái. Mỗi tội, ừm, mấy bố VIP rất là khó chiều nhé :) điên cả đầu đèo mệ. Kiểu thra lấy lòng 1-2 ông thì ok, nma để được lòng cả nhóm thì cảm giác như làm dâu trăm họ vậy =)) chưa kể mấy chả còn đếch ưa nhau??? Nma dù s thì chưa bao giờ thất vọng với độ sáng tạo các plot của Fri nên trải nghiệm cứ gọi là rỉ rì ri ///v///"],
     links: [{ link: 'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221JPqrNn1gU8fRJ9BbkB0HzjTPCLwaMZc7%22%5D,%22action%22:%22open%22,%22userId%22:%22108807703002860274034%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing', note: 'Link Streamer & Obsession' }]
   },
   {
@@ -2116,7 +2142,7 @@ Anh ta mệt mỏi tựa lưng vào bồn inox, đôi mắt đỏ rực vì thi�
 ​Bàn tay to lớn của Kang-hyuk siết chặt lấy eo em, một sự chiếm hữu không giấu diếm ngay trong không gian nồng mùi thuốc sát trùng.
 ​"Từ giờ đến sáng mai, em không được rời khỏi tầm mắt tôi một bước. Nếu tôi thấy em cười với thằng nào khác ngoài bệnh nhân... tôi sẽ cho em biết thế nào là 'chỉnh hình' thực sự. Rõ chưa?”`,
      status: 'released',     
-    reviews: ["Quá ngol😋"],
+    reviews: ["Quá ngol😋", "Giờ mới nhớ ra mà đánh giá hihi, char thsu bám khá là sát phim (thra t chưa xem nma em t xem nên có ké vài đoạn). Cả tình tiết rồi tính cách (t cảm thấy thsu ông ý có thể hành động nnay luôn ý) đều rất giống, nên tưởng tượng khi chat phê phết. Đánh giá anh yêu này 10/10 nma vì tính chất chuyên môn khá nặng nên toàn phải vừa chat vừa hỏi chatgpt =))) cday thì hơi khoai"],
     links: [{ link: 'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221VjVX_qF9OD9RxzK4nL5iKbXJOmwHlc3R%22%5D,%22action%22:%22open%22,%22userId%22:%22108807703002860274034%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing', note: 'Link Baek Kang-hyuk' }]
   },
   {
@@ -7957,7 +7983,7 @@ Anh nhìn em vài giây.
 
 "Này, mới đến à? Lập đội không?"`,
      status: 'released',     
-    reviews: [],
+    reviews: ['plot siêu hay, siêu siêu hay 😭😭 cuốn đến mức mình thức tới 5h sáng để chơi, mong sốp sẽ làm thêm nhiều plot sinh tồn kinh dị giống như thế ạ!!!'],
     links: [{ link: 'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221X7A3cJtaiLA6kCnidpfVCOBYjs8M3Kjl%22%5D,%22action%22:%22open%22,%22userId%22:%22108807703002860274034%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing', note: 'Bản Eng' }, {link: 'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2214q9wZzHaxRQZvvHQzbuH6NRXXPKqjqXu%22%5D,%22action%22:%22open%22,%22userId%22:%22108807703002860274034%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing', note: 'Bản VI'}]},
     
     
@@ -9691,7 +9717,7 @@ Nhưng từng lời ả nói ra, đều khiến em cảm thấy độc địa đ
 
 "Còn em, em sẽ trở thành vợ của tỷ phú tương lai"`,
     status: 'released',     
-    reviews: [],
+    reviews: ['Plot hay nhưng nhân vật cực kì dễ ooc. Chỉ cần mk load lại tin nhắn là nhân vật sẽ ra 1 kiểu tính cách khác nhau.'],
     links: [{ link: 'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221i82WzX2PbVh0KKJzM2lhPvbadTpy7Fx4%22%5D,%22action%22:%22open%22,%22userId%22:%22108807703002860274034%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing', note: 'Link ác nữ UvU' }]},
   
    {
@@ -11621,9 +11647,9 @@ Hai trăm ngàn won... Đổi ra tiền Việt là ngót nghét gần bốn tri�
 Tức không? Mẹ kiếp, tức phát điên! Cái mặt hắn vênh lên nhìn ngứa đòn không chịu nổi, cái giọng ba gai  làm em chỉ muốn cầm con da.o gọt táo xiên cho một phát. 
 Nhưng bốn triệu cho một cốc nước thì em bưng mười cốc cũng được!
 “Ê? Nghe không đấy? Đi. Lấy. Nước”`,
-    status: 'unreleased',     
+    status: 'released',     
     reviews: [],
-    links: [{ link: '', note: '' }]},
+    links: [{ link: 'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221q9UHZyJy0vqbiEx3nkI8yGHa_dhGPRFw%22%5D,%22action%22:%22open%22,%22userId%22:%22108807703002860274034%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing', note: 'Tới gặp cậu chủ thui!' }]},
 
 {
     name: 'Lê Phước Thịnh',
@@ -11801,9 +11827,9 @@ Nhưng thứ khiến em kinh hoàng nhất chính là đôi mắt, hai con ngư�
 Rut. Phải, chắc chắn 100% là RUT!
 Một kẻ săn mồi ở đỉnh chuỗi thức ăn, nay lại bị d.ục vọ.ng và bản năng s.inh sản chiếm đoạt hoàn toàn lý trí làm em rùng mình.
 “Mày tính chạy đi đâu?..Hả?..con kh.ốn..”`,
-    status: 'unreleased',     
+    status: 'released',     
     reviews: [],
-    links: [{ link: '', note: '' }]}, 
+    links: [{ link: 'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221oeee85DU1792ovME2UDLmIVECyb94w8A%22%5D,%22action%22:%22open%22,%22userId%22:%22108807703002860274034%22,%22resourceKeys%22:%7B%7D%7D', note: 'Charlie bé:333' }]}, 
 
   /* {
     name: '',
@@ -12356,6 +12382,20 @@ setInterval(()=>{
     n.style.left=(Math.random()*30+10)+'px'; n.style.top=(Math.random()*20+5)+'px'; ic.appendChild(n); setTimeout(()=>n.remove(),2000);
   }
 }, 450);
+</script>
+<script>
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    document.body.classList.add('tab-hidden');
+  } else {
+    document.body.classList.remove('tab-hidden');
+  }
+});
+
+const audioEl = document.getElementById('bgMusic');
+if (audioEl) {
+  audioEl.volume = 0.6;
+}
 </script>
 </body>
 </html>
