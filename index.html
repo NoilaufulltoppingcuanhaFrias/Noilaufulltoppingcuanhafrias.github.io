@@ -12248,6 +12248,7 @@ async function submitBotReview(botIndex) {
   }
 
   const reviewObj = {
+    botName: b.name, // Lưu sẵn tên char để vào Firebase nhìn là biết ngay
     name: (nameInput.value || "").trim() || "Thực Khách Ẩn Danh",
     rate: parseInt(rateInput.value || "5", 10),
     content: content,
@@ -12259,7 +12260,15 @@ async function submitBotReview(botIndex) {
 
   try {
     if (typeof VOTE_DB_URL !== "undefined" && VOTE_DB_URL) {
+      // 1. Lưu vào đúng char đó (để hiện trong modal chi tiết)
       await fetch(`${VOTE_DB_URL}/reviews/${getBotKey(b.name)}.json`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(reviewObj)
+      });
+
+      // 2. Lưu thêm 1 bản vào nhánh recentReviews để admin dễ đọc & theo dõi bình luận mới
+      await fetch(`${VOTE_DB_URL}/recentReviews.json`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(reviewObj)
