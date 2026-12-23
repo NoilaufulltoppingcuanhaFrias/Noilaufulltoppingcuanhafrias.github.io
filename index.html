@@ -369,20 +369,22 @@ body.tab-hidden *::after {
 
 /* ================= CHẾ ĐỘ REMAKE & NÚT VOTE TRỰC TIẾP ================= */
 .bot-card-remake {
-  width: 300px;
+  width: 130px;
   flex-shrink: 0;
   border: 2px solid rgba(14, 165, 233, 0.55);
   background: var(--bg-panel);
-  border-radius: 16px;
-  padding: 12px;
+  border-radius: 14px;
+  padding: 6px 6px 10px 6px;
   display: flex;
-  gap: 12px;
+  flex-direction: column;
+  gap: 6px;
   align-items: center;
+  text-align: center;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .bot-card-remake:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   box-shadow: 0 8px 20px rgba(2, 132, 199, 0.18);
   border-color: rgba(2, 132, 199, 0.9);
 }
@@ -12648,10 +12650,8 @@ function buildVoteCard(bot, botIndex, statusType, badgeLabel, btnLabel, key, isV
   card.className = "bot-card-remake";
   card.onclick = () => {
     if (statusType === "remake") {
-      // Remake: mở thẳng popup chi tiết (có link chơi bản cũ, plot & đánh giá)
       if (typeof openCharacter === "function") openCharacter(botIndex);
     } else {
-      // Vote Plot: mở thẳng nội dung plot để đọc
       if (typeof openPlot === "function") openPlot(botIndex);
       else if (typeof openCharacter === "function") openCharacter(botIndex);
     }
@@ -12659,24 +12659,19 @@ function buildVoteCard(bot, botIndex, statusType, badgeLabel, btnLabel, key, isV
 
   const safeName = bot.name.replace(/'/g, "\\'");
   card.innerHTML = `
-    <img src="${bot.avatar}" alt="${bot.name}" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-[var(--border-color)]">
-    <div class="flex-1 min-w-0">
-      <div class="flex items-center gap-1.5 mb-0.5">
-        <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-sky-100 text-sky-700">${badgeLabel}</span>
-        <h3 class="text-sm font-bold text-[var(--blue-dark)] truncate">${bot.name}</h3>
-      </div>
-      <p class="text-[11px] text-[var(--text-muted)] truncate mb-2">${bot.intro || ""}</p>
-      <div class="flex items-center justify-between gap-2">
-        <button type="button" class="remake-vote-btn ${isVoted ? "voted" : ""}" data-key="${key}" data-count="${count}" onclick="submitVote(event, '${statusType}', '${safeName}')">
-          ${isVoted ? "❤️ Đã vote" : "🤍 " + btnLabel} (${count})
-        </button>
-        <span class="text-[10px] text-[var(--blue-main)] font-bold">${statusType === "remake" ? "Xem link →" : "Đọc plot →"}</span>
-      </div>
+    <div class="w-[110px] h-[100px] rounded-xl overflow-hidden shrink-0 border border-[var(--border-color)]">
+      <img src="${bot.avatar}" alt="${bot.name}" class="w-full h-full object-cover object-top">
+    </div>
+    <div class="w-full flex flex-col items-center gap-1">
+      <h3 class="text-[11px] font-bold text-[var(--blue-dark)] truncate w-full">${bot.name}</h3>
+      <button type="button" class="remake-vote-btn ${isVoted ? "voted" : ""} !text-[10px] !py-1 !px-2.5" data-key="${key}" data-count="${count}" onclick="submitVote(event, '${statusType}', '${safeName}')">
+        ${isVoted ? "❤️" : "🤍"} (${count})
+      </button>
+      <span class="text-[10px] text-[var(--blue-main)] font-bold">${statusType === "remake" ? "Xem link →" : "Đọc plot →"}</span>
     </div>
   `;
   return card;
 }
-
 async function renderVoteList(statusType, sectionId, gridId, badgeLabel, btnLabel) {
   if (typeof ADMIN_BOTS === "undefined") return;
   const list = ADMIN_BOTS.filter(b => b.status === statusType);
@@ -12694,8 +12689,17 @@ async function renderVoteList(statusType, sectionId, gridId, badgeLabel, btnLabe
 
   const counts = await Promise.all(list.map(bot => fetchVoteCount(statusType, bot.name)));
 
-  // Nhân đôi danh sách để chạy nối đuôi mượt
-  const renderItems = [...list, ...list];
+  // Nhân đôi giống Ký Ức Frias để chạy nối đuôi mượt
+  const multiplier = list.length < 4 ? 4 : 2;
+  let renderItems = [];
+  for (let m = 0; m < multiplier; m++) {
+    renderItems = renderItems.concat(list);
+  }
+
+  // TỰ TÍNH TỐC ĐỘ BẰNG ĐÚNG KÝ ỨC FRIAS (~3.5 giây / 1 thẻ)
+  const duration = Math.max(25, list.length * 3.5);
+  grid.style.animationDuration = duration + "s";
+
   renderItems.forEach((bot, idx) => {
     const originalIdx = idx % list.length;
     const botIndex = ADMIN_BOTS.indexOf(bot);
